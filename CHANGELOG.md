@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.0
+- **Recipe name color option:** choose in `/matsforever` whether recipe names in the Shift list are colored by **Skill-up difficulty** (default) or **Item rarity** (common, uncommon, rare, epic, and legendary).
+
 ## 1.5.1
 - Fixed: leveling a profession updates your skill on tooltips right away, and racial or bonus skill modifiers (like Gnome Engineering) now count toward your displayed skill and recipe difficulty colors.
 - Fixed: recipes unavailable on your game client are filtered out before counting "and N more" in the Shift recipe list.

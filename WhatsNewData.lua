@@ -2,10 +2,13 @@
 ArchdudeWhatsNew:Register("MatsForever", {
 	title = "Mats Forever",
 	icon = "Interface\\Icons\\INV_Fabric_Linen_01",
-	version = "1.5.1",
+	version = "1.6.0",
 	seen = "MatsForeverWhatsNew",
 	saved = { "MatsForeverDB" },
 	changes = {
+		{ "1.6.0",
+			"|cffffd100Recipe name color option:|r choose in |cffffd100/matsforever|r whether recipe names in the Shift list are colored by |cffffd100Skill-up difficulty|r (default) or |cffffd100Item rarity|r (common, uncommon, rare, epic, and legendary).",
+		},
 		{ "1.5.1",
 			"Fixed: leveling a profession updates your skill on tooltips right away, and racial or bonus skill modifiers (like Gnome Engineering) now count toward your displayed skill and recipe difficulty colors.",
 			"Fixed: recipes unavailable on your game client are filtered out before counting \"and N more\" in the Shift recipe list.",

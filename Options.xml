@@ -4,4 +4,5 @@
 	     on is never handed to Blizzard's settings (like Discord's button and dropdown)
 	     afterwards. -->
 	<Frame name="MatsForeverSettingsCheckboxTemplate" inherits="SettingsCheckboxControlTemplate" virtual="true"/>
+	<Frame name="MatsForeverSettingsDropdownTemplate" inherits="SettingsDropdownControlTemplate" virtual="true"/>
 </Ui>

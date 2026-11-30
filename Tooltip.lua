@@ -27,14 +27,24 @@ local ICON = "|T%d:0|t " -- 0: as tall as the text
 local KNOWN_ICON = "|TInterface\\RAIDFRAME\\ReadyCheck-Ready:12|t "
 local SKILL_COLORS = { "|cffff8040%d|r", "|cffffff00%d|r", "|cff40bf40%d|r", "|cff808080%d|r" } -- orange, yellow, green, grey
 local DIFFICULTY_COLORS = { "|cffff8040%s|r", "|cffffff00%s|r", "|cff40bf40%s|r", "|cff808080%s|r" }
+local QUALITY_COLORS = {
+	[0] = "|cff9d9d9d%s|r", -- Poor
+	[1] = "|cffffffff%s|r", -- Common
+	[2] = "|cff1eff00%s|r", -- Uncommon
+	[3] = "|cff0070dd%s|r", -- Rare
+	[4] = "|cffa335ee%s|r", -- Epic
+	[5] = "|cffff8000%s|r", -- Legendary
+	[6] = "|cffe6cc80%s|r", -- Artifact
+	[7] = "|cff00ccff%s|r", -- Heirloom
+}
 
 ---------------------------------------------------------------------------
 -- Reading the data
 ---------------------------------------------------------------------------
 
--- item ID -> { { prof = id, recipes = { { spell, count, required, yellow, grey, made }, ... } }, ... }, read
--- from the data on first hover. required is 0 when the game data doesn't have it; made is the item the
--- recipe makes, 0 when it makes none.
+-- item ID -> { { prof = id, recipes = { { spell, count, required, yellow, grey, made, quality }, ... } }, ... },
+-- read from the data on first hover. required is 0 when the game data doesn't have it; made is the item
+-- the recipe makes, 0 when it makes none; quality is the crafted item's OverallQualityID (optional).
 local parsed = {}
 
 local function usesOf(item)
@@ -48,9 +58,9 @@ local function usesOf(item)
 	local uses = {}
 	for prof, list in text:gmatch("(%d+):([^;]+)") do
 		local recipes = {}
-		for spell, count, required, yellow, grey, made in list:gmatch("(%d+)%.(%d+)%.(%d+)%.(%d+)%.(%d+)%.(%d+)") do
+		for spell, count, required, yellow, grey, made, quality in list:gmatch("(%d+)%.(%d+)%.(%d+)%.(%d+)%.(%d+)%.(%d+)%.?(%d*)") do
 			recipes[#recipes + 1] = { tonumber(spell), tonumber(count), tonumber(required), tonumber(yellow),
-				tonumber(grey), tonumber(made) }
+				tonumber(grey), tonumber(made), tonumber(quality) }
 		end
 		uses[#uses + 1] = { prof = tonumber(prof), recipes = recipes }
 	end
@@ -176,6 +186,23 @@ local function difficultyColor(recipe, skill)
 	return DIFFICULTY_COLORS[1]
 end
 
+local function rarityColor(recipe)
+	local made = recipe[6]
+	if not (made and made > 0) then return nil end
+	local quality = recipe[7]
+	if quality == nil then
+		if C_Item and C_Item.GetItemQualityByID then
+			quality = C_Item.GetItemQualityByID(made)
+		elseif GetItemInfo then
+			quality = select(3, GetItemInfo(made))
+		end
+	end
+	if quality == nil then return nil end
+	local info = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality]
+	if info and info.hex then return info.hex .. "%s|r" end
+	return QUALITY_COLORS[quality]
+end
+
 local function addRecipeList(tooltip, uses)
 	tooltip:AddLine(" ")
 	tooltip:AddLine(LABEL)
@@ -201,8 +228,13 @@ local function addRecipeList(tooltip, uses)
 		for i = 1, limit do
 			local entry = available[i]
 			local recipe, name = entry.recipe, entry.name
-			local diffColor = difficultyColor(recipe, skill)
-			if diffColor then name = diffColor:format(name) end
+			local nameColor
+			if ns.db.recipeColor == "rarity" then
+				nameColor = rarityColor(recipe)
+			else
+				nameColor = difficultyColor(recipe, skill)
+			end
+			if nameColor then name = nameColor:format(name) end
 			local icon = recipeIcon(recipe)
 			if icon then name = ICON:format(icon) .. name end
 			if skill and isKnown(recipe[1]) then name = KNOWN_ICON .. name end

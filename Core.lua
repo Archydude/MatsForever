@@ -22,9 +22,10 @@ end
 ---------------------------------------------------------------------------
 
 ns.DEFAULTS = {
-	tooltip = true,    -- add the line to material tooltips
-	recipeList = true, -- holding Shift lists the recipes
-	onlyMine = false,  -- leave out professions the character doesn't have
+	tooltip = true,             -- add the line to material tooltips
+	recipeList = true,          -- holding Shift lists the recipes
+	onlyMine = false,           -- leave out professions the character doesn't have
+	recipeColor = "difficulty", -- "difficulty" or "rarity"
 }
 
 ---------------------------------------------------------------------------

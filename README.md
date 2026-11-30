@@ -34,6 +34,7 @@ Esc > Options > AddOns > Mats Forever, or type `/matsforever`:
 - **Show on tooltips**: turn the line off without disabling the addon.
 - **Hold Shift for recipes**: turn off the recipe list if you use Shift for something else.
 - **Only my professions**: leave out professions this character doesn't have. Materials none of your professions use get no line.
+- **Recipe name color**: choose whether recipe names in the Shift list are colored by **Skill-up difficulty** (your own professions colored orange, yellow, green or grey for your current skill) or **Item rarity** (each recipe colored by the quality of the item it makes).
 
 ## Good to know
 

@@ -34,7 +34,7 @@ Mats Forever shows on every crafting material's tooltip not just which professio
 Example, on Linen Cloth: `Mat For: Engineering (6), Blacksmithing (3), First Aid (2), Tailoring (1)`
 
 ### Hold Shift for the recipes
-Hold **Shift** on a material to see each profession's recipes, easiest first. Each shows its **item icon**, material count and **skill levels** (orange required skill, then yellow, green and grey). Your own professions show **your skill**, color recipe names live by difficulty, mark **known recipes** with a green checkmark, and skip already-grey recipes on long lists.
+Hold **Shift** on a material to see each profession's recipes, easiest first. Each shows its **item icon**, material count and **skill levels** (orange required skill, then yellow, green and grey). Your own professions show **your skill**, mark **known recipes** with a green checkmark, and skip already-grey recipes on long lists. Recipe names can be colored live by difficulty or by **item rarity**.
 
 Example, on Linen Cloth, for an engineer with 72 skill:
 `Engineering      72`
@@ -59,7 +59,7 @@ Bags, bank, the auction house, mail, loot windows, chat links and recipe windows
 
 This addon was made with AI.
 
-**Feedback and bug reports are welcome** in the comments.
+**Feedback, suggestions, and bug reports are welcome** in the comments or by sending me a message on Discord.
 ```
 ---
 
@@ -67,11 +67,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\MatsForever-1.5.1.zip`
+**File:** `dist\MatsForever-1.6.0.zip`
 
 **Display name**
 ```
-Mats Forever 1.5.1
+Mats Forever 1.6.0
 ```
 
 **Release type:** `Release`
@@ -80,6 +80,9 @@ Mats Forever 1.5.1
 
 **Changelog** (paste only the newest part; paste older parts too if they never went up)
 ```markdown
+1.6.0
+- **Recipe name color option:** choose in `/matsforever` whether recipe names in the Shift list are colored by **Skill-up difficulty** (default) or **Item rarity** (common, uncommon, rare, epic, and legendary).
+
 1.5.1
 - Fixed: leveling a profession updates your skill on tooltips right away, and racial or bonus skill modifiers (like Gnome Engineering) now count toward your displayed skill and recipe difficulty colors.
 - Fixed: recipes unavailable on your game client are filtered out before counting "and N more" in the Shift recipe list.
