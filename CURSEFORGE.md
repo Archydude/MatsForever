@@ -29,33 +29,29 @@ See which professions use any crafting material, and in how many recipes, right 
 ```markdown
 ## Keep it or sell it?
 
-Mats Forever shows on every crafting material's tooltip not just which professions use it, but **how many recipes** each one has for it, and with Shift held, **the recipes themselves** with their skill levels. You know what a material is worth to you the moment you loot it.
+Mats Forever shows on every crafting material's tooltip which professions use it, **how many recipes** each has for it, and with Shift held, **the recipes themselves** with their skill levels. You know what a material is worth the moment you loot it.
 
 Example, on Linen Cloth: `Mat For: Engineering (6), Blacksmithing (3), First Aid (2), Tailoring (1)`
 
 ### Hold Shift for the recipes
-Hold **Shift** on a material to see each profession's recipes, easiest first. Each shows its **item icon**, material count and **skill levels** (orange required skill, then yellow, green and grey). Your own professions show **your skill**, mark **known recipes** with a green checkmark, and skip already-grey recipes on long lists. Recipe names can be colored live by difficulty or by **item rarity**.
+Hold **Shift** on a material to see each profession's recipes, easiest first, with **item icons**, material counts and **skill levels** (orange required skill, then yellow, green and grey). Your own professions show **your skill**, mark **known recipes** with a green checkmark, skip already-grey recipes on long lists, and color recipe names live by difficulty or **item rarity**.
 
-Example, on Linen Cloth, for an engineer with 72 skill:
-`Engineering      72`
-`    Rough Dynamite x1      30 45 60`
-`    EZ-Thro Dynamite x1      100 115 122 130`
+### Recipe browser & minimap button
+Click the minimap button (or type `/matsforever`, `/mf`, `/mats`) to browse all crafting materials and recipes in one window without the tooltip's 10-recipe cap. Search materials (or Shift-click items in, or type `/mf linen cloth`), filter to **In bags**, **Mine**, or **Hide grey**, sort by name, profession, quantity, or skill, and hover any recipe to see every material it needs (with your bag counts) or Shift-click to link.
 
 ### Your professions first
-Each profession shows its icon, and the ones your character has come first, in green, so you know at a glance whether a material is for you, an alt or the auction house. Turn on **Only my professions** to hide the rest.
+Each profession shows its icon, and yours come first in green. Turn on **Only my professions** to hide the rest.
 
 ### Every profession, every recipe
-- **All professions count**, not just yours: Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring, Mining smelting, rogue Poisons, and the new Herbalism, Skinning and Fishing crafts.
-- **Recipes you haven't learned count too**, so a material you've never used still tells you who wants it.
-- **The recipes new to WoW Forever are included.** Peacebloom, for example, also goes into First Aid's healing potions, Cooking's Peace Tea and Herbalism's Incense Candles.
+- **All professions count**, including Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring, Mining smelting, Poisons, and the new Herbalism, Skinning and Fishing crafts.
+- **Unlearned recipes and WoW Forever recipes count too** (like Peacebloom for First Aid potions, Cooking teas and Herbalism incense).
 
 ### Everywhere you see items
 Bags, bank, the auction house, mail, loot windows, chat links and recipe windows, in your game's language.
 
 ### Good to know
-- Made for **WoW Forever**.
-- A big WoW Forever update that adds recipes may need an update here to show them.
-- **/matsforever** (`/mf`, `/mats`) opens the options.
+- Made for **WoW Forever**. A big game update that adds recipes may need an update here to show them.
+- Right-click the minimap button (or `/mf options`) for settings; `/mf minimap` toggles the button.
 
 This addon was made with AI.
 
@@ -67,11 +63,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\MatsForever-1.6.0.zip`
+**File:** `dist\MatsForever-1.7.0.zip`
 
 **Display name**
 ```
-Mats Forever 1.6.0
+Mats Forever 1.7.0
 ```
 
 **Release type:** `Release`
@@ -80,6 +76,12 @@ Mats Forever 1.6.0
 
 **Changelog** (paste only the newest part; paste older parts too if they never went up)
 ```markdown
+1.7.0
+- **Recipe browser window:** click the new minimap button (or type `/matsforever`, `/mf`, or `/mats`) to browse all crafting materials and every recipe that uses them, without the tooltip's 10-recipe limit.
+- **Material & recipe filters:** search materials (or Shift-click an item into the search box, or type `/mf <material>`), filter to materials **In bags**, filter recipes by name, profession, **Mine**, or **Hide grey**, and sort by name, profession, material quantity, or skill level.
+- **Materials on recipe tooltips:** hovering any recipe in the browser lists every material it needs, with icons, rarity colors, quantities, and how many you have in your bags.
+- **Minimap button:** left-click to open the browser, right-click for options, or toggle it in Options or with `/mf minimap`. `/mf options` opens settings directly.
+
 1.6.0
 - **Recipe name color option:** choose in `/matsforever` whether recipe names in the Shift list are colored by **Skill-up difficulty** (default) or **Item rarity** (common, uncommon, rare, epic, and legendary).
 

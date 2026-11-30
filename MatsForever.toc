@@ -2,16 +2,27 @@
 ## Title: Mats Forever
 ## Notes: Shows on every crafting material's tooltip which professions use it and in how many recipes. Hold Shift to see the recipes.
 ## Author: Archdude
-## Version: 1.6.0
+## Version: 1.7.0
 ## SavedVariables: MatsForeverDB, MatsForeverWhatsNew
 ## IconTexture: Interface\Icons\INV_Fabric_Linen_01
 ## Category-enUS: Professions
 ## X-License: MIT
 ## X-Curse-Project-ID: 1786085
+## AddonCompartmentFunc: MatsForever_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: MatsForever_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: MatsForever_OnAddonCompartmentLeave
+## OptionalDeps: LibStub, CallbackHandler-1.0, LibDataBroker-1.1, LibDBIcon-1.0
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
 
 Core.lua
 Data\Forever.lua
 Tooltip.lua
+Browser.lua
+Minimap.lua
 Options.xml
 Options.lua
 WhatsNew.lua

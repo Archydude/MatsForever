@@ -27,14 +27,23 @@ Engineering                          72
 
 Professions with more than 15 recipes for the material show their first 10 and how many more there are. In your own professions, such a long list leaves out the recipes that are already grey for you, so it starts at the ones that still give skill-ups.
 
+## Recipe browser & minimap button
+
+Click the **Mats Forever** minimap button (or type `/matsforever`, `/mf`, or `/mats`) to open the recipe browser window, or right-click the minimap button for options:
+
+- **Search materials** on the left (or type `/mf linen cloth` or Shift-click an item into the search box) and click any material to see every recipe that uses it — without the tooltip's 10-recipe cap. Click it again (or click **All**) to browse all recipes across every material.
+- **Filter recipes** on the right by name, profession, **In bags** (materials you're carrying, with bag counts), **Mine** (only your character's professions), or **Hide grey**.
+- **Sort** by recipe name, profession, material quantity (**Uses**), or skill level, and hover or Shift-click any row for tooltips and chat links.
+
 ## Options
 
-Esc > Options > AddOns > Mats Forever, or type `/matsforever`:
+Esc > Options > AddOns > Mats Forever, right-click the minimap button, or type `/mf options`:
 
 - **Show on tooltips**: turn the line off without disabling the addon.
 - **Hold Shift for recipes**: turn off the recipe list if you use Shift for something else.
 - **Only my professions**: leave out professions this character doesn't have. Materials none of your professions use get no line.
-- **Recipe name color**: choose whether recipe names in the Shift list are colored by **Skill-up difficulty** (your own professions colored orange, yellow, green or grey for your current skill) or **Item rarity** (each recipe colored by the quality of the item it makes).
+- **Show minimap button**: show or hide the minimap button (`/mf minimap` also toggles it).
+- **Recipe name color**: choose whether recipe names in the Shift list and browser are colored by **Skill-up difficulty** (your own professions colored orange, yellow, green or grey for your current skill) or **Item rarity** (each recipe colored by the quality of the item it makes).
 
 ## Good to know
 

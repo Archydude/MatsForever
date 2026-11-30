@@ -40,19 +40,23 @@ function ns.CreateOptions()
 			varType, name, ns.DEFAULTS[key])
 	end
 
-	local function checkbox(key, name, tooltip)
+	local function checkbox(key, name, tooltip, onChanged)
+		local s = setting(key, VarType.Boolean, name)
+		if onChanged then s:SetValueChangedCallback(onChanged) end
 		layout:AddInitializer(Settings.CreateControlInitializer("MatsForeverSettingsCheckboxTemplate",
-			setting(key, VarType.Boolean, name), nil, tooltip))
+			s, nil, tooltip))
 	end
 
-	local function dropdown(key, name, choices, tooltip)
+	local function dropdown(key, name, choices, tooltip, onChanged)
 		local function getOptions()
 			local container = Settings.CreateControlTextContainer()
 			for _, choice in ipairs(choices) do container:Add(choice[1], choice[2]) end
 			return container:GetData()
 		end
+		local s = setting(key, VarType.String, name)
+		if onChanged then s:SetValueChangedCallback(onChanged) end
 		layout:AddInitializer(Settings.CreateControlInitializer("MatsForeverSettingsDropdownTemplate",
-			setting(key, VarType.String, name), getOptions, tooltip))
+			s, getOptions, tooltip))
 	end
 
 	checkbox("tooltip", "Show on tooltips",
@@ -61,10 +65,18 @@ function ns.CreateOptions()
 		"While you hold Shift, the tooltip lists each profession's recipes and how many of the material they take.")
 	checkbox("onlyMine", "Only my professions",
 		"Leave out professions this character doesn't have. Materials no profession of yours uses get no line.")
+	checkbox("minimap", "Show minimap button",
+		"Show the Mats Forever button on your minimap. You can also toggle it with /mf minimap.",
+		function()
+			if ns.MinimapButton and ns.MinimapButton.Refresh then ns.MinimapButton.Refresh() end
+		end)
 	dropdown("recipeColor", "Recipe name color", {
 		{ "difficulty", "Skill-up difficulty" },
 		{ "rarity", "Item rarity" },
-	}, "How to color recipe names in the Shift list. Skill-up difficulty colors your own professions' recipes orange, yellow, green or grey by your current skill. Item rarity colors each recipe by the quality of the item it makes.")
+	}, "How to color recipe names in the Shift list. Skill-up difficulty colors your own professions' recipes orange, yellow, green or grey by your current skill. Item rarity colors each recipe by the quality of the item it makes.",
+		function()
+			if ns.Browser and ns.Browser.Refresh then ns.Browser.Refresh() end
+		end)
 
 	Settings.RegisterAddOnCategory(category)
 end

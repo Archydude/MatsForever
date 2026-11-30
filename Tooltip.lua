@@ -186,6 +186,13 @@ local function difficultyColor(recipe, skill)
 	return DIFFICULTY_COLORS[1]
 end
 
+local function qualityColor(quality)
+	if quality == nil then return nil end
+	local info = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality]
+	if info and info.hex then return info.hex .. "%s|r" end
+	return QUALITY_COLORS[quality]
+end
+
 local function rarityColor(recipe)
 	local made = recipe[6]
 	if not (made and made > 0) then return nil end
@@ -197,11 +204,25 @@ local function rarityColor(recipe)
 			quality = select(3, GetItemInfo(made))
 		end
 	end
-	if quality == nil then return nil end
-	local info = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality]
-	if info and info.hex then return info.hex .. "%s|r" end
-	return QUALITY_COLORS[quality]
+	return qualityColor(quality)
 end
+
+local function recipeNameColor(recipe, skill)
+	if ns.db and ns.db.recipeColor == "rarity" then
+		return rarityColor(recipe)
+	end
+	return difficultyColor(recipe, skill)
+end
+
+ns.UsesOf = usesOf
+ns.SpellName = spellName
+ns.RecipeIcon = recipeIcon
+ns.SkillLevels = skillLevels
+ns.IsKnown = isKnown
+ns.DifficultyColor = difficultyColor
+ns.QualityColor = qualityColor
+ns.RarityColor = rarityColor
+ns.RecipeNameColor = recipeNameColor
 
 local function addRecipeList(tooltip, uses)
 	tooltip:AddLine(" ")
@@ -228,12 +249,7 @@ local function addRecipeList(tooltip, uses)
 		for i = 1, limit do
 			local entry = available[i]
 			local recipe, name = entry.recipe, entry.name
-			local nameColor
-			if ns.db.recipeColor == "rarity" then
-				nameColor = rarityColor(recipe)
-			else
-				nameColor = difficultyColor(recipe, skill)
-			end
+			local nameColor = recipeNameColor(recipe, skill)
 			if nameColor then name = nameColor:format(name) end
 			local icon = recipeIcon(recipe)
 			if icon then name = ICON:format(icon) .. name end
