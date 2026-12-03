@@ -2,10 +2,13 @@
 ArchdudeWhatsNew:Register("MatsForever", {
 	title = "Mats Forever",
 	icon = "Interface\\Icons\\INV_Fabric_Linen_01",
-	version = "1.7.0",
+	version = "1.7.1",
 	seen = "MatsForeverWhatsNew",
 	saved = { "MatsForeverDB" },
 	changes = {
+		{ "1.7.1",
+			"|cffffd100Trainer recipe required skills (with All The Things):|r recipes taught by trainers now show their orange required skill level in both the Shift tooltip and the recipe browser (and sort by it in the browser) when |cffffd100All The Things|r is installed.",
+		},
 		{ "1.7.0",
 			"|cffffd100Recipe browser window:|r click the new minimap button (or type |cffffd100/matsforever|r, |cffffd100/mf|r, or |cffffd100/mats|r) to browse all crafting materials and every recipe that uses them, without the tooltip's 10-recipe limit.",
 			"|cffffd100Material & recipe filters:|r search materials (or Shift-click an item into the search box, or type |cffffd100/mf <material>|r), filter to materials |cffffd100In bags|r, filter recipes by name, profession, |cffffd100Mine|r, or |cffffd100Hide grey|r, and sort by name, profession, material quantity, or skill level.",
@@ -43,10 +46,6 @@ ArchdudeWhatsNew:Register("MatsForever", {
 			"New: in the Shift recipe list, your own professions show your current skill at the end of their row, so you can compare it with the recipes' levels.",
 			"Fixed: a few trainer recipes showed a required skill that didn't fit their colors, like Coarse Sharpening Stone needing 75 but turning grey at 55. Those old numbers are gone.",
 			"Recipes that need more skill than where they turn yellow no longer list the colors you're already past when you learn them.",
-		},
-		{ "1.1.0",
-			"The tooltip line now starts with |cffffd100Mat For:|r instead of \"Used by:\".",
-			"New: an |cffffd100Only my professions|r option leaves out professions your character doesn't have. Materials none of your professions use get no line.",
 		},
 	},
 })

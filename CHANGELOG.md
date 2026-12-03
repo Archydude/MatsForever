@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.1
+- **Trainer recipe required skills (with All The Things):** recipes taught by trainers now show their orange required skill level in both the Shift tooltip and the recipe browser (and sort by it in the browser) when **All The Things** is installed.
+
 ## 1.7.0
 - **Recipe browser window:** click the new minimap button (or type `/matsforever`, `/mf`, or `/mats`) to browse all crafting materials and every recipe that uses them, without the tooltip's 10-recipe limit.
 - **Material & recipe filters:** search materials (or Shift-click an item into the search box, or type `/mf <material>`), filter to materials **In bags**, filter recipes by name, profession, **Mine**, or **Hide grey**, and sort by name, profession, material quantity, or skill level.
