@@ -63,11 +63,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\MatsForever-1.7.1.zip`
+**File:** `dist\MatsForever-1.7.2.zip`
 
 **Display name**
 ```
-Mats Forever 1.7.1
+Mats Forever 1.7.2
 ```
 
 **Release type:** `Release`
@@ -76,6 +76,10 @@ Mats Forever 1.7.1
 
 **Changelog** (paste only the newest part; paste older parts too if they never went up)
 ```markdown
+1.7.2
+- **Built-in trainer recipe required skills:** trainer recipes now show their required skill level out of the box without needing **All The Things** installed.
+- **Fixed starter & yellow-on-learn skill colors:** auto-learned starter recipes (like Linen Bandage, Rough Dynamite, Bolt of Linen Cloth, and Rough Sharpening Stone) now show skill **1** in orange before their yellow threshold, and recipes that are already yellow or green when learned (like SAF-T Dynamite at 25) show their starting number in yellow or green instead of orange.
+
 1.7.1
 - **Trainer recipe required skills (with All The Things):** recipes taught by trainers now show their orange required skill level in both the Shift tooltip and the recipe browser (and sort by it in the browser) when **All The Things** is installed.
 

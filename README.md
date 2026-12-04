@@ -12,7 +12,7 @@ Hover any crafting material and Mats Forever adds a line naming every profession
 
 While you hold **Shift**, the tooltip lists each profession's recipes that use the material, easiest first. Each recipe shows the icon of the item it makes, how many of the material it takes next to its name, and its skill levels in the recipe colors on the right:
 
-- **Orange**: the skill the recipe needs. Shown for recipes learned from a pattern, plan, schematic or recipe item — and for trainer recipes too when **All The Things** is installed.
+- **Orange**: the skill the recipe needs (for both recipe items and trainer recipes).
 - **Yellow, green, grey**: where the recipe turns yellow, green and grey, so you can see how long it gives skill-ups.
 
 Your own professions show your current skill at the end of their row, so you can compare it with the recipes' levels.
@@ -48,7 +48,7 @@ Esc > Options > AddOns > Mats Forever, right-click the minimap button, or type `
 ## Good to know
 
 - Recipes that make no item, like enchants, show the recipe's own icon in the Shift list.
-- Recipes taught by trainers only show an orange required skill when **All The Things** is installed, since the game doesn't publish what trainers ask for. Without it, their yellow number is usually a little above it.
+- A few recipes without a published trainer skill level start at their yellow number instead of orange.
 - Profession names follow your game's language. Recipe names come from the game, so they're in your language too.
 - After a big WoW Forever update that adds recipes, the addon may need an update to show them.
 

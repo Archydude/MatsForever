@@ -110,46 +110,27 @@ local function recipeIcon(recipe)
 	return icon
 end
 
--- Optional AllTheThings lookup for trainer recipes' required skill (learnedAt),
--- cached per spell ID. The game data leaves required = 0 for trainer recipes.
-local attSkillCache = {}
-
-local function attRequiredSkill(spellID)
-	local cached = attSkillCache[spellID]
-	if cached ~= nil then return cached or 0 end
-	local att = _G.AllTheThings
-	if not (att and type(att.SearchForField) == "function") then return 0 end
-	local ok, groups = pcall(att.SearchForField, "recipeID", spellID)
-	if not ok or type(groups) ~= "table" then return 0 end
-	local best
-	for _, g in ipairs(groups) do
-		if type(g) == "table" and type(g.learnedAt) == "number" and g.learnedAt > 0 then
-			if not best or g.learnedAt < best then best = g.learnedAt end
-		end
-	end
-	attSkillCache[spellID] = best or false
-	return best or 0
-end
-
-local function requiredSkill(recipe)
-	local req = recipe[3]
-	if req and req > 0 then return req end
-	local rank = attRequiredSkill(recipe[1])
-	local grey = recipe[5]
-	if rank > 0 and (grey == 0 or rank <= grey) then return rank end
-	return 0
-end
-
 -- "30 60 75 90" in the recipe colors. Green is halfway between yellow and grey, like the game works it out.
--- Some Forever recipes need more skill than where they turn yellow (or green); those colors are already
--- behind the player when they learn it, so they're left out: "225 230 240" is learned at 225, yellow
--- right away, green at 230. One that is already grey when learned shows only its required skill, in grey.
+-- Some Forever recipes need at least as much skill as where they turn yellow (or green); the first number
+-- is colored by the recipe's actual difficulty when learned (yellow or green instead of orange), and any
+-- earlier thresholds are left out: "225 230 240" is learned at 225, yellow right away, green at 230.
+-- One that is already grey when learned shows only its required skill, in grey.
 local function skillLevels(recipe)
-	local required, yellow, grey = requiredSkill(recipe), recipe[4], recipe[5]
+	local required, yellow, grey = recipe[3], recipe[4], recipe[5]
 	if grey > 0 and required >= grey then return SKILL_COLORS[4]:format(required) end
 	local green = math.floor((yellow + grey) / 2)
 	local parts = {}
-	if required > 0 then parts[#parts + 1] = SKILL_COLORS[1]:format(required) end
+	if required > 0 then
+		local reqColor = SKILL_COLORS[1]
+		if grey > 0 then
+			if required >= green then
+				reqColor = SKILL_COLORS[3]
+			elseif required >= yellow then
+				reqColor = SKILL_COLORS[2]
+			end
+		end
+		parts[#parts + 1] = reqColor:format(required)
+	end
 	if grey > 0 then
 		if yellow > required and yellow < grey then parts[#parts + 1] = SKILL_COLORS[2]:format(yellow) end
 		if green > math.max(required, yellow) and green < grey then parts[#parts + 1] = SKILL_COLORS[3]:format(green) end
@@ -247,7 +228,6 @@ end
 ns.UsesOf = usesOf
 ns.SpellName = spellName
 ns.RecipeIcon = recipeIcon
-ns.RequiredSkill = requiredSkill
 ns.SkillLevels = skillLevels
 ns.IsKnown = isKnown
 ns.DifficultyColor = difficultyColor

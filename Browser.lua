@@ -191,8 +191,7 @@ function Browser.FilterMaterials(query, inBagsOnly)
 end
 
 local function skillSortValue(recipe)
-	local req = ns.RequiredSkill and ns.RequiredSkill(recipe) or recipe[3]
-	if req > 0 then return req end
+	if recipe[3] > 0 then return recipe[3] end
 	if recipe[4] > 0 then return recipe[4] end
 	if recipe[5] > 0 then return recipe[5] end
 	return 0
