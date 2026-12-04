@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.3
+- **Fixed WoW Forever smelting & trainer required skills:** corrected 10 recipes whose required skill came from Retail/Cataclysm instead of WoW Forever (Smelt Tin `65`, Smelt Bronze `65`, Smelt Iron `125`, Smelt Gold `155`, Smelt Steel `165`, Smelt Mithril `175`, Smelt Truesilver `230`, Smelt Thorium `250`, Inlaid Mithril Cylinder Plans `205`, Gnomish Rocket Boots `225`) and added **Smelt Azerothium** (`275`).
+
 ## 1.7.2
 - **Built-in trainer recipe required skills:** trainer recipes now show their required skill level out of the box without needing **All The Things** installed.
 - **Fixed starter & yellow-on-learn skill colors:** auto-learned starter recipes (like Linen Bandage, Rough Dynamite, Bolt of Linen Cloth, and Rough Sharpening Stone) now show skill **1** in orange before their yellow threshold, and recipes that are already yellow or green when learned (like SAF-T Dynamite at 25) show their starting number in yellow or green instead of orange.

@@ -2,10 +2,13 @@
 ArchdudeWhatsNew:Register("MatsForever", {
 	title = "Mats Forever",
 	icon = "Interface\\Icons\\INV_Fabric_Linen_01",
-	version = "1.7.2",
+	version = "1.7.3",
 	seen = "MatsForeverWhatsNew",
 	saved = { "MatsForeverDB" },
 	changes = {
+		{ "1.7.3",
+			"|cffffd100Fixed WoW Forever smelting & trainer required skills:|r corrected 10 recipes whose required skill came from Retail/Cataclysm instead of WoW Forever (Smelt Tin |cffffd10065|r, Smelt Bronze |cffffd10065|r, Smelt Iron |cffffd100125|r, Smelt Gold |cffffd100155|r, Smelt Steel |cffffd100165|r, Smelt Mithril |cffffd100175|r, Smelt Truesilver |cffffd100230|r, Smelt Thorium |cffffd100250|r, Inlaid Mithril Cylinder Plans |cffffd100205|r, Gnomish Rocket Boots |cffffd100225|r) and added |cffffd100Smelt Azerothium|r (|cffffd100275|r).",
+		},
 		{ "1.7.2",
 			"|cffffd100Built-in trainer recipe required skills:|r trainer recipes now show their required skill level out of the box without needing |cffffd100All The Things|r installed.",
 			"|cffffd100Fixed starter & yellow-on-learn skill colors:|r auto-learned starter recipes (like Linen Bandage, Rough Dynamite, Bolt of Linen Cloth, and Rough Sharpening Stone) now show skill |cffffd1001|r in orange before their yellow threshold, and recipes that are already yellow or green when learned (like SAF-T Dynamite at 25) show their starting number in yellow or green instead of orange.",
@@ -41,10 +44,6 @@ ArchdudeWhatsNew:Register("MatsForever", {
 		},
 		{ "1.3.1",
 			"Fixed an error when opening the options during combat (\"tried to call the protected function 'OpenSettingsPanel()'\"). The options now open as soon as the fight ends.",
-		},
-		{ "1.3.0",
-			"New: in your own professions, a long Shift recipe list leaves out the recipes that are already grey for you, so it starts at the ones that still give skill-ups. A line says how many were left out.",
-			"A profession with up to 15 recipes for the material now lists them all, instead of 10 and \"and 2 more\".",
 		},
 	},
 })
